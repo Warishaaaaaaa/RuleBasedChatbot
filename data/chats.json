@@ -1,0 +1,94 @@
+[
+    {
+        "title": "hi",
+        "messages": [
+            [
+                "bot",
+                "Hello Warisha 👋\nWelcome back!"
+            ],
+            [
+                "user",
+                "hi"
+            ],
+            [
+                "bot",
+                "Hi! 😊 Nice to see you."
+            ],
+            [
+                "user",
+                "tell me about ai"
+            ],
+            [
+                "bot",
+                "Artificial Intelligence enables computers to perform tasks that normally require human intelligence."
+            ],
+            [
+                "user",
+                "and what about python"
+            ],
+            [
+                "bot",
+                "Python is a high-level, easy-to-learn programming language widely used for web development, AI, automation, and data science."
+            ],
+            [
+                "user",
+                "exit"
+            ],
+            [
+                "bot",
+                "Goodbye! Thank you for using Warisha AI Assistant."
+            ]
+        ]
+    },
+    {
+        "title": "i want to know about html",
+        "messages": [
+            [
+                "bot",
+                "Hello 👋\nStarted a new conversation."
+            ],
+            [
+                "user",
+                "i want to know about html"
+            ],
+            [
+                "bot",
+                "HTML stands for HyperText Markup Language and is used to create web pages."
+            ]
+        ]
+    },
+    {
+        "title": "hiii",
+        "messages": [
+            [
+                "bot",
+                "Hello 👋\nStarted a new conversation."
+            ],
+            [
+                "user",
+                "hiii"
+            ],
+            [
+                "bot",
+                "I'm sorry, I don't know the answer to that yet.\n\nThis application is a Rule-Based Chatbot, so I can only answer questions that have been programmed into my knowledge base.\n\nTry asking about Python, AI, HTML, CSS, JavaScript, SQL, GitHub, or use the Help option from the menu."
+            ],
+            [
+                "user",
+                "tell me about css"
+            ],
+            [
+                "bot",
+                "CSS is used to style HTML pages and improve their appearance."
+            ]
+        ]
+    },
+    {
+        "title": "Chat 4",
+        "messages": [
+            [
+                "bot",
+                "Hello 👋\nStarted a new conversation."
+            ]
+        ]
+    }
+]
