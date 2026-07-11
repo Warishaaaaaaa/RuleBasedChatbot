@@ -145,7 +145,7 @@ class ChatbotGUI:
 
     def create_menu(self):
 
-        menubar = tk.Menu(
+        self.menubar = tk.Menu(
 
             self.window,
 
@@ -161,11 +161,13 @@ class ChatbotGUI:
 
         file_menu = tk.Menu(
 
-            menubar,
+            self.menubar,
 
             tearoff=0
 
         )
+
+        self.file_menu = file_menu
 
         file_menu.add_command(
 
@@ -193,7 +195,7 @@ class ChatbotGUI:
 
         )
 
-        menubar.add_cascade(
+        self.menubar.add_cascade(
 
             label="File",
 
@@ -207,11 +209,13 @@ class ChatbotGUI:
 
         chat_menu = tk.Menu(
 
-            menubar,
+            self.menubar,
 
             tearoff=0
 
         )
+
+        self.chat_menu = chat_menu
 
         chat_menu.add_command(
 
@@ -221,7 +225,7 @@ class ChatbotGUI:
 
         )
 
-        menubar.add_cascade(
+        self.menubar.add_cascade(
 
             label="Chat",
 
@@ -235,11 +239,13 @@ class ChatbotGUI:
 
         view_menu = tk.Menu(
 
-            menubar,
+            self.menubar,
 
             tearoff=0
 
         )
+
+        self.view_menu = view_menu
 
         view_menu.add_command(
 
@@ -257,7 +263,7 @@ class ChatbotGUI:
 
         )
 
-        menubar.add_cascade(
+        self.menubar.add_cascade(
 
             label="View",
 
@@ -271,11 +277,13 @@ class ChatbotGUI:
 
         settings_menu = tk.Menu(
 
-            menubar,
+            self.menubar,
 
             tearoff=0
 
         )
+
+        self.settings_menu = settings_menu
 
         settings_menu.add_command(
 
@@ -293,7 +301,7 @@ class ChatbotGUI:
 
         )
 
-        menubar.add_cascade(
+        self.menubar.add_cascade(
 
             label="Settings",
 
@@ -307,11 +315,13 @@ class ChatbotGUI:
 
         help_menu = tk.Menu(
 
-            menubar,
+            self.menubar,
 
             tearoff=0
 
         )
+
+        self.help_menu = help_menu
 
         help_menu.add_command(
 
@@ -331,7 +341,7 @@ class ChatbotGUI:
 
         )
 
-        menubar.add_cascade(
+        self.menubar.add_cascade(
 
             label="Help",
 
@@ -341,7 +351,7 @@ class ChatbotGUI:
 
         self.window.config(
 
-            menu=menubar
+            menu=self.menubar
 
         )
 
@@ -447,6 +457,8 @@ class ChatbotGUI:
         self.history_list.configure(
             yscrollcommand=history_scrollbar.set
         )
+
+        self.history_scrollbar = history_scrollbar
 
         self.history_list.pack(
             side="left",
@@ -833,7 +845,16 @@ class ChatbotGUI:
 
         self.window.update()
 
-        self.window.after(450)
+        self.window.after(
+            450,
+            lambda msg=message: self._process_response(msg)
+        )
+
+    # ======================================================
+    # Process bot response
+    # ======================================================
+
+    def _process_response(self, message):
 
         response = get_response(message)
 
@@ -841,7 +862,6 @@ class ChatbotGUI:
 
         self.status.config(
             text="Ready"
-
         )
 
     # ======================================================
@@ -886,7 +906,7 @@ class ChatbotGUI:
     def clear_chat(self):
 
         self.current_conversation = Conversation(
-            f"Chat {len(self.conversations) + 1}"
+            "New Chat"
         )
 
         self.conversations.append(
@@ -908,12 +928,102 @@ class ChatbotGUI:
             widget.destroy()
 
         self.add_bot_message(
-            "Hello 👋\nStarted a new conversation."
+            "Hello Warisha 👋\nWelcome back!\n\nHow can I help you today?"
         )
 
         self.status.config(
             text="New conversation created."
         )
+
+        self.refresh_history()
+
+    # ======================================================
+    # Theme Helpers
+    # ======================================================
+
+    def apply_theme(self):
+
+        theme.refresh()
+
+        self.window.configure(bg=theme.BACKGROUND)
+
+        self.main_frame.configure(bg=theme.BACKGROUND)
+
+        self.sidebar.configure(bg=theme.SIDEBAR)
+
+        self.header.configure(bg=theme.HEADER)
+
+        self.header_title.configure(bg=theme.HEADER, fg=theme.TEXT)
+
+        self.header_subtitle.configure(
+            bg=theme.HEADER,
+            fg=theme.SECONDARY_TEXT
+        )
+
+        self.chat_container.configure(bg=theme.BACKGROUND)
+
+        self.canvas.configure(bg=theme.BACKGROUND)
+
+        self.messages_frame.configure(bg=theme.BACKGROUND)
+
+        self.bottom.configure(bg=theme.HEADER)
+
+        self.entry.configure(
+            bg=theme.ENTRY_BG,
+            fg=theme.ENTRY_TEXT,
+            insertbackground=theme.TEXT
+        )
+
+        self.send_button.configure(
+            bg=theme.BUTTON,
+            fg=theme.BUTTON_TEXT,
+            activebackground=theme.BUTTON
+        )
+
+        self.status.configure(
+            bg=theme.STATUS_BG,
+            fg=theme.STATUS_TEXT
+        )
+
+        self.history_list.configure(
+            bg=theme.SEARCH_BG,
+            fg=theme.SEARCH_TEXT,
+            selectbackground=theme.BUTTON,
+            selectforeground=theme.BUTTON_TEXT
+        )
+
+        self.search_entry.configure(
+            bg=theme.SEARCH_BG,
+            fg=theme.SEARCH_TEXT,
+            insertbackground=theme.TEXT
+        )
+
+        self.sidebar.configure(bg=theme.SIDEBAR)
+
+        for widget in self.sidebar.winfo_children():
+            if isinstance(widget, tk.Label):
+                widget.configure(bg=theme.SIDEBAR, fg=theme.TEXT)
+            elif isinstance(widget, tk.Button):
+                widget.configure(
+                    bg=theme.BUTTON,
+                    fg=theme.BUTTON_TEXT,
+                    activebackground=theme.BUTTON
+                )
+            elif isinstance(widget, tk.Entry):
+                widget.configure(
+                    bg=theme.SEARCH_BG,
+                    fg=theme.SEARCH_TEXT,
+                    insertbackground=theme.TEXT
+                )
+
+        self.menubar.configure(bg=theme.MENU_BG, fg=theme.MENU_TEXT)
+        self.file_menu.configure(bg=theme.MENU_BG, fg=theme.MENU_TEXT)
+        self.chat_menu.configure(bg=theme.MENU_BG, fg=theme.MENU_TEXT)
+        self.view_menu.configure(bg=theme.MENU_BG, fg=theme.MENU_TEXT)
+        self.settings_menu.configure(bg=theme.MENU_BG, fg=theme.MENU_TEXT)
+        self.help_menu.configure(bg=theme.MENU_BG, fg=theme.MENU_TEXT)
+
+        self.load_current_chat()
 
     # ======================================================
     # Search History
@@ -1093,9 +1203,15 @@ class ChatbotGUI:
 
         storage.save_settings(self.settings)
 
+        theme.use_dark_theme()
+
+        theme.refresh()
+
+        self.apply_theme()
+
         messagebox.showinfo(
             "Theme",
-            "Restart the application to apply the Dark Theme."
+            "Dark Theme applied successfully."
         )
 
     def set_light_theme(self):
@@ -1104,9 +1220,15 @@ class ChatbotGUI:
 
         storage.save_settings(self.settings)
 
+        theme.use_light_theme()
+
+        theme.refresh()
+
+        self.apply_theme()
+
         messagebox.showinfo(
             "Theme",
-            "Restart the application to apply the Light Theme."
+            "Light Theme applied successfully."
         )
 
     # ======================================================
